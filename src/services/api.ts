@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { signInWithEmailAndPassword, User, signOut as FirebaseSignOut, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithPopup } from 'firebase/auth';
+import { signInWithEmailAndPassword, signOut as FirebaseSignOut, createUserWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from './firebaseConfig';
 
 export const signUp = async (email: string, password: string) => {
@@ -13,7 +13,7 @@ export const signIn = async (email: string, password: string) => {
 };
 
 export const signInWithGoogle = async () => {
-    // const userCredential = await signInWithPopup(auth, auth.);
+    // const userCredential = await signInWithPopup(auth, auth);
     // return userCredential.user;
     console.log('Sign In With Google');
 
