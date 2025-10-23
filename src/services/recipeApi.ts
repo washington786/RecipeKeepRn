@@ -15,7 +15,7 @@ export const FetchRecipes = async (uuid: string): Promise<Recipe[]> => {
 }
 
 
-export const AddRecipe = async (uuid: string, recipe: Omit<Recipe, 'id'>): Promise<Recipe> => {
+export const AddRecipeToDb = async (uuid: string, recipe: Omit<Recipe, 'id'>): Promise<Recipe> => {
     const docRef = await addDoc(getRecipeCollection(uuid), { ...recipe, createdAt: new Date() });
     return { id: docRef.id, ...recipe };
 }
