@@ -16,7 +16,24 @@ const UseNav = () => {
     navigation.navigate('Auth', { mode: 'reset' });
   }
 
-  return { onSignIn, onSignUp, onResetPassword };
-}
+  function onGoBack() {
+    navigation.goBack();
+  }
+
+  function onIngredientDetails(ingredientId: string) {
+    navigation.navigate('RecipeDetails', { recipeId: ingredientId });
+  }
+
+  function onEditIngredient(id: string) {
+    navigation.navigate('EditRecipe', { recipeId: id });
+  }
+
+  function onAddIngredient() {
+    navigation.navigate('AddRecipe');
+  }
+
+  return { onSignIn, onSignUp, onResetPassword, onIngredientDetails, onGoBack, onEditIngredient, onAddIngredient };
+
+};
 
 export default UseNav;
