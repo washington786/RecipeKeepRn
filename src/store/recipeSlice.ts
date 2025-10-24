@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { Recipe } from '../utils/types';
 import { AddRecipeToDb as createApi, FetchRecipes as fetchApi, UpdateRecipe as updateApi, deleteRecipe as deleteApi } from '../services/recipeApi';
 import { recipeState } from './types';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { saveRecipesCache } from '../utils/storage';
 
 const initialState: recipeState = {
     errorMessage: null,
@@ -18,7 +18,7 @@ export const fetchRecipes = createAsyncThunk<
 >('recipes/fetch', async (uid, { rejectWithValue }) => {
     try {
         const recipes = await fetchApi(uid);
-        await AsyncStorage.setItem('recipes', JSON.stringify(recipes));
+        await saveRecipesCache(recipes);
         return recipes;
     } catch (err: any) {
         return rejectWithValue(err.message || 'Failed to load recipes');
