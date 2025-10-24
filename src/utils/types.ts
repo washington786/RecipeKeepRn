@@ -7,9 +7,10 @@ export interface Recipe {
     createdAt?: string;
 }
 
-export interface NavigationScreenTypes {
+export type NavigationScreenTypes = {
     Home: undefined;
     RecipeDetails: { recipeId: string };
+    AddEditRecipe: { recipeId?: string } | undefined;
     AddRecipe: undefined;
     EditRecipe: { recipeId: string };
     Auth: { mode: 'login' | 'signup' | 'reset' };
