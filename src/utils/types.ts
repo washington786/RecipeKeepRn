@@ -14,3 +14,5 @@ export interface NavigationScreenTypes {
     EditRecipe: { recipeId: string };
     Auth: { mode: 'login' | 'signup' | 'reset' };
 }
+
+export type AuthMode = 'login' | 'signup' | 'reset';
