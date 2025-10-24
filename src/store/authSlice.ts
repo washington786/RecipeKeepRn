@@ -1,6 +1,5 @@
 /* eslint-disable prettier/prettier */
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
     signIn,
     signUp,
@@ -9,6 +8,7 @@ import {
 } from '../services/api';
 import { User } from 'firebase/auth';
 import { AuthState } from './types';
+import { clearAuthSession, getAuthSession, saveAuthSession } from '../utils/storage';
 
 
 const initialState: AuthState = {
@@ -27,7 +27,7 @@ export const login = createAsyncThunk<
 >('auth/login', async ({ email, password }, { rejectWithValue }) => {
     try {
         const user = await signIn(email, password);
-        await AsyncStorage.setItem('uid', user.uid);
+        await saveAuthSession(user.uid);
         return user;
     } catch (err: any) {
         return rejectWithValue(err.message || 'Login failed');
@@ -41,7 +41,7 @@ export const register = createAsyncThunk<
 >('auth/register', async ({ email, password }, { rejectWithValue }) => {
     try {
         const user = await signUp(email, password);
-        await AsyncStorage.setItem('uid', user.uid);
+        await saveAuthSession(user.uid);
         return user;
     } catch (err: any) {
         return rejectWithValue(err.message || 'Registration failed');
@@ -62,7 +62,7 @@ export const forgotPassword = createAsyncThunk<
 
 export const logout = createAsyncThunk<void, void>('auth/logout', async () => {
     await signOut();
-    await AsyncStorage.removeItem('uid');
+    await clearAuthSession();
 });
 
 // Restore session on app start
@@ -70,7 +70,7 @@ export const restoreSession = createAsyncThunk<User | null, void>(
     'auth/restoreSession',
     async (_, { rejectWithValue }) => {
         try {
-            const uid = await AsyncStorage.getItem('uid');
+            const uid = await getAuthSession();
             if (!uid) { return null; }
             return null;
         } catch (err) {
