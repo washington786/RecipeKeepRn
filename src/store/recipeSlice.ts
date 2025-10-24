@@ -2,12 +2,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { Recipe } from '../utils/types';
 import { AddRecipeToDb } from '../services/recipeApi';
-
-interface recipeState {
-    recipes: Recipe[];
-    isLoaded: boolean;
-    errorMessage: string | null;
-}
+import { recipeState } from './types';
 
 const initialState: recipeState = {
     errorMessage: null,
