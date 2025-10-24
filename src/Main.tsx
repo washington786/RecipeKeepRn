@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier */
 import { onAuthStateChanged } from 'firebase/auth';
-import React, { useEffect } from 'react'
+import React, { useEffect } from 'react';
 import { auth } from './services/firebaseConfig';
 import { store } from './store';
 import { setUser } from './store/authSlice';

@@ -6,5 +6,5 @@ import RecipeDetailScreen from './RecipeDetailScreen';
 
 export {
     AuthScreen, AddEditRecipeScreen,
-    HomeScreen, RecipeDetailScreen
+    HomeScreen, RecipeDetailScreen,
 };
