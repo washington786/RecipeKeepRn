@@ -52,4 +52,4 @@ describe('recipeSlice', () => {
         const newState = recipeReducer(stateWithError, clearError());
         expect(newState.errorMessage).toBeNull();
     });
-})
+});
