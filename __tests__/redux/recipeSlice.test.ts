@@ -1,17 +1,22 @@
 /* eslint-disable prettier/prettier */
-import recipeReducer, { addRecipe, clearError } from '../../src/store/recipeSlice';
+
+import recipeReducer, { addRecipe, fetchRecipes, removeRecipe } from '../../src/store/recipeSlice';
+
 import { Recipe } from '../../src/utils/types';
 
-jest.mock('../../src/services/api', () => ({
+// Mock API
+jest.mock('../../src/services/recipeApi', () => ({
+    fetchRecipes: jest.fn(),
     createRecipe: jest.fn(),
+    deleteRecipe: jest.fn(),
 }));
 
 describe('recipeSlice', () => {
     const mockRecipe: Recipe = {
         id: '1',
-        title: 'Toast',
-        ingredients: ['bread', 'butter'],
-        instructions: 'Toast bread, add butter',
+        title: 'Pasta',
+        ingredients: ['pasta', 'sauce'],
+        instructions: 'Boil pasta, add sauce',
     };
 
     const initialState = {
@@ -20,36 +25,47 @@ describe('recipeSlice', () => {
         errorMessage: null,
     };
 
-    it('should handle addRecipe.fulfilled', () => {
-        const newState = recipeReducer(
-            initialState,
-            {
-                type: addRecipe.fulfilled.type,
-                payload: mockRecipe,
-            }
-        );
+    afterEach(() => {
+        jest.clearAllMocks();
+    });
+
+    it('should handle fetchRecipes.fulfilled', () => {
+        const newState = recipeReducer(initialState, {
+            type: fetchRecipes.fulfilled.type,
+            payload: [mockRecipe],
+        });
         expect(newState.recipes).toEqual([mockRecipe]);
+        expect(newState.isLoaded).toBe(true);
         expect(newState.errorMessage).toBeNull();
     });
 
-    it('should handle addRecipe.rejected', () => {
-        const error = 'Permission denied';
-        const newState = recipeReducer(
-            initialState,
-            {
-                type: addRecipe.rejected.type,
-                payload: error,
-            }
-        );
-        expect(newState.errorMessage).toBe(error);
+    it('should handle addRecipe.fulfilled', () => {
+        const newState = recipeReducer(initialState, {
+            type: addRecipe.fulfilled.type,
+            payload: mockRecipe,
+        });
+        expect(newState.recipes).toEqual([mockRecipe]);
     });
 
-    it('should clear error', () => {
-        const stateWithError = {
+    it('should handle removeRecipe.fulfilled', () => {
+        const stateWithRecipe = {
             ...initialState,
-            errorMessage: 'Something went wrong',
+            recipes: [mockRecipe, { ...mockRecipe, id: '2' }],
         };
-        const newState = recipeReducer(stateWithError, clearError());
-        expect(newState.errorMessage).toBeNull();
+        const newState = recipeReducer(stateWithRecipe, {
+            type: removeRecipe.fulfilled.type,
+            payload: '1',
+        });
+        expect(newState.recipes).toHaveLength(1);
+        expect(newState.recipes[0].id).toBe('2');
+    });
+
+    it('should handle fetchRecipes.rejected', () => {
+        const error = 'Permission denied';
+        const newState = recipeReducer(initialState, {
+            type: fetchRecipes.rejected.type,
+            payload: error,
+        });
+        expect(newState.errorMessage).toBe(error);
     });
 });
